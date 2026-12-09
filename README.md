@@ -175,7 +175,7 @@ pip install -r requirements.txt
 
 ### Requirements (core)
 
-- Python 3.8+
+- Python 3.11.5 (see `runtime.txt`)
 - `xgboost`, `scikit-learn`, `pandas`, `numpy`
 - `fastapi`, `uvicorn`
 - `streamlit`
@@ -188,27 +188,29 @@ pip install -r requirements.txt
 ### Start the Backend
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn backend.server:app --reload --host 127.0.0.1 --port 8001
 ```
 
 ### Start the Frontend
 
 ```bash
-streamlit run frontend/app.py
+python -m streamlit run app.py
 ```
+
+The Streamlit frontend connects to `http://localhost:8001` by default. Set
+`BACKEND_URL` to the deployed FastAPI URL when the backend runs on another host.
 
 ### Single Prediction (API)
 
 ```bash
-curl -X POST http://localhost:8000/predict \
+curl -X POST http://localhost:8001/api/predict \
   -H "Content-Type: application/json" \
   -d '{
     "voltage": 3.8,
     "current": -1.5,
     "temperature": 25.0,
-    "cycle_count": 80,
-    "capacity": 1.6,
-    "model_version": "V2"
+    "cycle": 80,
+    "capacity": 1.6
   }'
 ```
 

@@ -24,7 +24,7 @@ This Battery RUL Prediction application is built with Streamlit and can be deplo
 
 **Configuration:**
 - Main file: `app.py`
-- Python version: 3.10+ (see `runtime.txt`)
+- Python version: 3.11.5 (see `runtime.txt`)
 - Requirements: Auto-detected from `requirements.txt`
 
 ### 2. Heroku
@@ -65,7 +65,7 @@ git push heroku main
 
 **Dockerfile:**
 ```dockerfile
-FROM python:3.10-slim
+FROM python:3.11.5-slim
 
 WORKDIR /app
 
@@ -176,6 +176,9 @@ gcloud run deploy battery-rul-app \
 For production deployment, configure these environment variables:
 
 ```bash
+# Required on the frontend when the FastAPI backend is deployed separately
+BACKEND_URL=https://your-backend.example.com
+
 # Optional: NASA API configuration
 NASA_API_KEY=your_api_key_here
 
@@ -184,6 +187,12 @@ STREAMLIT_SERVER_PORT=8501
 STREAMLIT_SERVER_ADDRESS=0.0.0.0
 STREAMLIT_SERVER_HEADLESS=true
 ```
+
+The root `Procfile` starts only the Streamlit frontend. Deploy the FastAPI
+backend as a separate service using
+`uvicorn backend.server:app --host 0.0.0.0 --port $PORT`, then set the
+frontend's `BACKEND_URL` to that service's reachable URL. For local
+development, start the backend on port 8001 and leave `BACKEND_URL` unset.
 
 ## Resource Requirements
 

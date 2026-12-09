@@ -25,7 +25,7 @@ This guide provides complete steps, commands, and expected outcomes to test Phas
 ### Step 1: Install Required Software
 
 ```powershell
-# Check Python version (Python 3.8+ required)
+# Check Python version (Python 3.11.5 from runtime.txt)
 python --version
 
 # Check if pip is available
